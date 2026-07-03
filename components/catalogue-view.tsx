@@ -1,60 +1,10 @@
 'use client'
 
 import { useState } from 'react'
+import { menServices, womenServices } from '@/lib/site-data'
 
 export function CatalogueView() {
   const [activeTab, setActiveTab] = useState<'men' | 'women'>('men')
-
-  const menServices = {
-    Hair: [
-      { name: 'Classic Haircut', description: 'Precision cut with expert styling' },
-      { name: 'Fade & Taper', description: 'Modern fade with sharp lines and blending' },
-      { name: 'Hair Styling', description: 'Professional styling for any occasion' },
-      { name: 'Hair Color', description: 'Vibrant and natural-looking hair coloring' },
-    ],
-    'Beard & Grooming': [
-      { name: 'Beard Trim', description: 'Expert beard shaping and grooming' },
-      { name: 'Beard Design', description: 'Custom beard styling and detailing' },
-      { name: 'Grooming Package', description: 'Complete grooming experience' },
-    ],
-    Skincare: [
-      { name: 'Facial Treatment', description: 'Cleansing and rejuvenating facial' },
-      { name: 'Anti-Aging Facial', description: 'Specialized treatment for mature skin' },
-    ],
-    Spa: [
-      { name: 'Head & Neck Massage', description: 'Relaxing therapeutic massage' },
-      { name: 'Hair Spa', description: 'Luxurious hair treatment and conditioning' },
-    ],
-  }
-
-  const womenServices = {
-    Hair: [
-      { name: 'Haircut & Style', description: 'Personalized cuts tailored to your features' },
-      { name: 'Hair Color', description: 'Vibrant, natural, or creative hair coloring' },
-      { name: 'Hair Spa Treatment', description: 'Deep conditioning and rejuvenating treatment' },
-      { name: 'Blow Dry & Style', description: 'Professional styling for any occasion' },
-      { name: 'Hair Extensions', description: 'Premium extensions for added length and volume' },
-    ],
-    Skincare: [
-      { name: 'Facial Treatment', description: 'Customized facial for your skin type' },
-      { name: 'Anti-Aging Facial', description: 'Advanced treatment to reduce fine lines' },
-      { name: 'Glow Facial', description: 'Brightening treatment for radiant skin' },
-    ],
-    Nails: [
-      { name: 'Manicure', description: 'Nail care and polish application' },
-      { name: 'Pedicure', description: 'Complete foot care and nail treatment' },
-      { name: 'Nail Art', description: 'Creative and custom nail designs' },
-    ],
-    Makeup: [
-      { name: 'Bridal Makeup', description: 'Flawless makeup for your special day' },
-      { name: 'Party Makeup', description: 'Creative makeup for events and celebrations' },
-      { name: 'Makeup Lesson', description: 'Learn professional makeup techniques' },
-    ],
-    Spa: [
-      { name: 'Full Body Spa', description: 'Luxurious spa experience with massage' },
-      { name: 'Hair Spa', description: 'Premium hair conditioning treatment' },
-    ],
-  }
 
   const services = activeTab === 'men' ? menServices : womenServices
   const categories = Object.keys(services) as Array<keyof typeof services>

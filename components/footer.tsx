@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Share2 } from 'lucide-react'
+import { businessInfo } from '@/lib/site-data'
 
 export function Footer() {
   const links = [
@@ -15,9 +16,9 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           {/* Salon Info */}
           <div>
-            <h3 className="font-serif text-2xl font-bold mb-4">Salon</h3>
+            <h3 className="font-serif text-2xl font-bold mb-4">{businessInfo.name}</h3>
             <p className="text-background/80">
-              Modern styling, timeless confidence. Your destination for premium beauty and grooming services.
+              {businessInfo.tagline}. Your destination for premium beauty and grooming services.
             </p>
           </div>
 
@@ -43,7 +44,7 @@ export function Footer() {
             <h4 className="font-serif font-bold text-lg mb-4">Connect</h4>
             <div className="flex items-center gap-4">
               <a
-                href="https://instagram.com"
+                href={businessInfo.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-background/80 hover:text-background transition-colors"
@@ -52,10 +53,10 @@ export function Footer() {
                 <Share2 className="w-6 h-6" />
               </a>
               <a
-                href="tel:+1234567890"
+                href={`tel:${businessInfo.phone.replace(/\D/g, '')}`}
                 className="text-background/80 hover:text-background transition-colors"
               >
-                +1 (234) 567-890
+                {businessInfo.phone}
               </a>
             </div>
           </div>
@@ -64,7 +65,7 @@ export function Footer() {
         {/* Divider */}
         <div className="border-t border-background/20 pt-8">
           <p className="text-center text-background/60 text-sm">
-            © {new Date().getFullYear()} Salon. All rights reserved.
+            © {new Date().getFullYear()} {businessInfo.name}. All rights reserved.
           </p>
         </div>
       </div>

@@ -1,3 +1,5 @@
+import { businessInfo } from '@/lib/site-data'
+
 export function HomeHero() {
   return (
     <section className="relative w-full h-screen flex items-center justify-center bg-gradient-to-b from-secondary to-background overflow-hidden">
@@ -8,10 +10,10 @@ export function HomeHero() {
       
       <div className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-2xl mx-auto">
         <h1 className="text-5xl sm:text-6xl lg:text-7xl font-serif font-bold text-foreground mb-6 leading-tight">
-          Salon
+          {businessInfo.name}
         </h1>
         <p className="text-lg sm:text-xl text-muted-foreground mb-8 font-light tracking-wide">
-          Modern styling, timeless confidence
+          {businessInfo.tagline}
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center mt-12">
           <a

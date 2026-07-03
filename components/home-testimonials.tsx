@@ -1,19 +1,7 @@
-export function HomeTestimonials() {
-  const testimonials = [
-    {
-      quote: 'The stylists here truly understand what I want. Every visit leaves me feeling confident and looking amazing. Highly recommend!',
-      author: 'Sarah M.',
-    },
-    {
-      quote: 'Finally found a salon that treats me like family. The attention to detail and professionalism is unmatched. A must-visit!',
-      author: 'James K.',
-    },
-    {
-      quote: 'A hidden gem in the neighborhood. The ambiance is calming, the staff is welcoming, and the results speak for themselves.',
-      author: 'Emma T.',
-    },
-  ]
+import Image from 'next/image'
+import { testimonials } from '@/lib/site-data'
 
+export function HomeTestimonials() {
   return (
     <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
@@ -25,14 +13,26 @@ export function HomeTestimonials() {
           {testimonials.map((testimonial, idx) => (
             <div
               key={idx}
-              className="p-8 border border-border rounded-lg bg-card hover:shadow-md transition-shadow duration-300"
+              className="p-8 border border-border rounded-lg bg-card hover:shadow-md transition-shadow duration-300 flex flex-col"
             >
-              <p className="text-muted-foreground leading-relaxed mb-6 italic">
+              <p className="text-muted-foreground leading-relaxed mb-6 italic flex-1">
                 "{testimonial.quote}"
               </p>
-              <p className="font-serif font-bold text-foreground">
-                {testimonial.author}
-              </p>
+              <div className="flex items-center gap-4">
+                {testimonial.photo && (
+                  <div className="relative w-12 h-12 flex-shrink-0">
+                    <Image
+                      src={testimonial.photo}
+                      alt={testimonial.author}
+                      fill
+                      className="rounded-full object-cover"
+                    />
+                  </div>
+                )}
+                <p className="font-serif font-bold text-foreground">
+                  {testimonial.author}
+                </p>
+              </div>
             </div>
           ))}
         </div>

@@ -1,28 +1,7 @@
 import Link from 'next/link'
+import { signatureServices } from '@/lib/site-data'
 
 export function HomeServices() {
-  const services = [
-    {
-      name: 'Premium Hair Styling',
-      description: 'Precision cuts and styles tailored to your unique features and preferences',
-      tag: 'Popular',
-    },
-    {
-      name: 'Hair Spa & Treatment',
-      description: 'Luxurious treatments for healthy, vibrant, and rejuvenated hair',
-      tag: 'Signature',
-    },
-    {
-      name: 'Beard Grooming',
-      description: 'Expert beard shaping, trimming, and conditioning services',
-      tag: null,
-    },
-    {
-      name: 'Skincare Services',
-      description: 'Facials and skin treatments designed to enhance your natural glow',
-      tag: 'Popular',
-    },
-  ]
 
   return (
     <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
@@ -37,7 +16,7 @@ export function HomeServices() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-          {services.map((service, idx) => (
+          {signatureServices.map((service, idx) => (
             <div
               key={idx}
               className="p-6 border border-border rounded-lg hover:shadow-lg transition-shadow duration-300 bg-card"

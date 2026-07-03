@@ -1,22 +1,14 @@
 'use client'
 
 import { useState } from 'react'
+import Image from 'next/image'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
+import { galleryItems } from '@/lib/site-data'
 
 export function GalleryGrid() {
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null)
 
-  // Placeholder gallery items
-  const items = Array.from({ length: 12 }, (_, i) => ({
-    id: i,
-    aspect: i % 3 === 0 ? 'square' : i % 2 === 0 ? 'portrait' : 'landscape',
-  }))
 
-  const aspectClasses = {
-    square: 'aspect-square',
-    portrait: 'aspect-[3/4]',
-    landscape: 'aspect-[4/3]',
-  }
 
   const handlePrev = () => {
     if (selectedIdx === null) return
@@ -32,21 +24,27 @@ export function GalleryGrid() {
     <>
       {/* Masonry Grid */}
       <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4">
-        {items.map((item, idx) => (
+        {galleryItems.map((item, idx) => (
           <div
-            key={item.id}
-            className={`break-inside-avoid cursor-pointer rounded-lg overflow-hidden bg-muted hover:opacity-90 transition-opacity ${
-              aspectClasses[item.aspect as keyof typeof aspectClasses]
-            }`}
+            key={idx}
+            className="break-inside-avoid cursor-pointer rounded-lg overflow-hidden bg-muted hover:opacity-90 transition-opacity"
             onClick={() => setSelectedIdx(idx)}
           >
-            <div className="w-full h-full bg-gradient-to-br from-secondary to-muted" />
+            <div className="relative w-full h-64">
+              <Image
+                src={item.src}
+                alt={item.alt}
+                fill
+                className="object-cover w-full h-full"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              />
+            </div>
           </div>
         ))}
       </div>
 
       {/* Lightbox */}
-      {selectedIdx !== null && (
+      {selectedIdx !== null && galleryItems[selectedIdx] && (
         <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
           <div className="relative max-w-4xl w-full">
             {/* Close button */}
@@ -59,7 +57,15 @@ export function GalleryGrid() {
             </button>
 
             {/* Main Image */}
-            <div className="relative bg-black rounded-lg overflow-hidden aspect-square sm:aspect-auto sm:h-96 lg:h-[600px] bg-gradient-to-br from-secondary to-muted" />
+            <div className="relative bg-black rounded-lg overflow-hidden aspect-square sm:aspect-auto sm:h-96 lg:h-[600px]">
+              <Image
+                src={galleryItems[selectedIdx].src}
+                alt={galleryItems[selectedIdx].alt}
+                fill
+                className="object-cover w-full h-full"
+                priority
+              />
+            </div>
 
             {/* Navigation */}
             <button
@@ -80,7 +86,7 @@ export function GalleryGrid() {
 
             {/* Counter */}
             <div className="absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-2 bg-white/10 rounded-lg text-white text-sm font-medium">
-              {selectedIdx + 1} / {items.length}
+              {selectedIdx + 1} / {galleryItems.length}
             </div>
           </div>
         </div>

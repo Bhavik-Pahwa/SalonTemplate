@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useState } from 'react'
 import { Menu, X } from 'lucide-react'
+import { businessInfo } from '@/lib/site-data'
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
@@ -23,7 +24,7 @@ export function Header() {
             href="/"
             className="text-2xl sm:text-3xl font-serif font-bold text-foreground hover:text-accent transition-colors"
           >
-            Salon
+            {businessInfo.name}
           </Link>
 
           {/* Desktop Navigation */}

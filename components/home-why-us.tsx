@@ -1,22 +1,6 @@
+import { usps } from '@/lib/site-data'
+
 export function HomeWhyUs() {
-  const usp = [
-    {
-      title: 'Certified Stylists',
-      description: 'Expert professionals trained in the latest techniques and trends',
-    },
-    {
-      title: 'Premium Products',
-      description: 'Only the finest quality products used for your hair and skin',
-    },
-    {
-      title: 'Hygienic Spaces',
-      description: 'Meticulously maintained salon environment with top standards',
-    },
-    {
-      title: '10+ Years Experience',
-      description: 'Decades of combined expertise and trusted client relationships',
-    },
-  ]
 
   return (
     <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-secondary">
@@ -26,7 +10,7 @@ export function HomeWhyUs() {
         </h2>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {usp.map((item, idx) => (
+          {usps.map((item, idx) => (
             <div key={idx} className="text-center">
               <div className="w-16 h-16 mx-auto mb-4 bg-accent rounded-lg flex items-center justify-center">
                 <span className="text-2xl text-accent-foreground font-serif">{idx + 1}</span>

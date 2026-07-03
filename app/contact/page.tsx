@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { MapPin, Phone, Clock, Share2 } from 'lucide-react'
+import { businessInfo } from '@/lib/site-data'
 
 export const metadata: Metadata = {
   title: 'Contact | Salon',
@@ -38,8 +39,8 @@ export default function ContactPage() {
                   Location
                 </h3>
                 <p className="text-muted-foreground">
-                  123 Style Street<br />
-                  Fashion District, NY 10001
+                  {businessInfo.address}<br />
+                  {businessInfo.city}
                 </p>
               </div>
 
@@ -52,8 +53,9 @@ export default function ContactPage() {
                   Hours
                 </h3>
                 <p className="text-muted-foreground">
-                  Mon - Fri: 9am - 8pm<br />
-                  Sat - Sun: 10am - 6pm
+                  Mon - Fri: {businessInfo.hours.weekday}<br />
+                  Sat: {businessInfo.hours.saturday}<br />
+                  Sun: {businessInfo.hours.sunday}
                 </p>
               </div>
 
@@ -67,13 +69,13 @@ export default function ContactPage() {
                 </h3>
                 <div className="space-y-2">
                   <a
-                    href="tel:+12125551234"
+                    href={`tel:${businessInfo.phone.replace(/\D/g, '')}`}
                     className="text-muted-foreground hover:text-accent transition-colors block"
                   >
-                    +1 (212) 555-1234
+                    {businessInfo.phone}
                   </a>
                   <a
-                    href="https://wa.me/12125551234"
+                    href={`https://wa.me/${businessInfo.whatsapp.replace(/\D/g, '')}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-muted-foreground hover:text-accent transition-colors block"
@@ -91,7 +93,7 @@ export default function ContactPage() {
               </h3>
               <div className="flex justify-center gap-6">
                 <a
-                  href="https://instagram.com"
+                  href={businessInfo.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-12 h-12 bg-accent rounded-lg flex items-center justify-center text-accent-foreground hover:opacity-90 transition-opacity"
